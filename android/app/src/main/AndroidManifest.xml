@@ -1,6 +1,11 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.mytestproject">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
       android:name=".MainApplication"
@@ -23,5 +28,52 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
       </activity>
+
+      <!-- OneSignal Notification Service -->
+      <service
+        android:name="com.onesignal.NotificationExtenderService"
+        android:exported="false">
+        <intent-filter>
+          <action android:name="com.onesignal.NotificationExtenderService" />
+        </intent-filter>
+      </service>
+
+      <!-- OneSignal Notification Restore Service -->
+      <service
+        android:name="com.onesignal.RestoreJobService"
+        android:permission="android.permission.BIND_JOB_SERVICE"
+        android:exported="false" />
+
+      <!-- OneSignal Notification Opened Receiver -->
+      <receiver
+        android:name="com.onesignal.NotificationOpenedReceiver"
+        android:exported="false" />
+
+      <!-- OneSignal Notification Received Receiver -->
+      <receiver
+        android:name="com.onesignal.NotificationReceivedReceiver"
+        android:exported="false" />
+
+      <!-- OneSignal Boot Up Receiver -->
+      <receiver
+        android:name="com.onesignal.BootUpReceiver"
+        android:exported="false">
+        <intent-filter>
+          <action android:name="android.intent.action.BOOT_COMPLETED" />
+          <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+          <category android:name="android.intent.category.DEFAULT" />
+        </intent-filter>
+      </receiver>
+
+      <!-- OneSignal Upgrade Receiver -->
+      <receiver
+        android:name="com.onesignal.UpgradeReceiver"
+        android:exported="false">
+        <intent-filter>
+          <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+          <action android:name="android.intent.action.PACKAGE_REPLACED" />
+          <data android:scheme="package" />
+        </intent-filter>
+      </receiver>
     </application>
 </manifest>

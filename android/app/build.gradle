@@ -2,6 +2,12 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
+// Google Services plugin - uncomment after adding correct google-services.json
+// The current google-services.json is a service account key, not a Firebase config file
+// You need to download the correct file from Firebase Console
+ apply plugin: "com.google.gms.google-services"
+
+
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
@@ -77,9 +83,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.myproject"
+    namespace "com.mytestproject"
     defaultConfig {
-        applicationId "com.myproject"
+        applicationId "com.mytestproject"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -117,3 +123,5 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+
